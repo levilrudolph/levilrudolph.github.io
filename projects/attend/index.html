@@ -37,7 +37,7 @@
 </aside>
 
 <main class="ev-main ev-detail">
-  <img class="ev-cover is-full" src="/images/attend-cover.jpg" alt="Attend. wordmark over a coastal impressionist painting">
+  <img class="ev-cover is-full" src="/images/attend-cover.jpg" alt="Attend. wordmark over a misty impressionist river painting">
 
   <section class="ev-prose">
     <p>Attend. is an Outlook add-in that schedules a company’s meetings together, once a day, instead of one at a time. People send meeting requests from inside Outlook during the day; each evening an optimisation algorithm places every request at the best time and room for everyone involved; the organiser reviews the result and presses Send.</p>
@@ -46,7 +46,7 @@
 
   <section class="ev-sec ev-prose">
     <h2 class="ev-label">The problem</h2>
-    <p>Meetings are booked first-come, first-served. Each organiser grabs the next open slot they can see, so calendars fragment, rooms go to whoever asked first, and people walk across campus between back-to-back meetings in different buildings.</p>
+    <p>Traditionally, meetings are booked first-come, first-served. Each organizer grabs the next open slot they can see, so calendars fragment, rooms go to whoever asked first, and people walk across campus between back-to-back meetings in different buildings.</p>
     <p>No single organiser can see enough to do better. Attend. collects a whole day’s requests and solves them at once, so it can trade one meeting’s slot against another’s, keep rooms close to where people already are, and discourage long walks between consecutive meetings. Because the result gets better the more people use it, it is priced per company, never per seat.</p>
   </section>
 
@@ -76,11 +76,11 @@
     <h2 class="ev-label">Security and privacy by design</h2>
     <p>Attend. reads people’s calendars, so security came first in every decision.</p>
     <ul class="ev-bullets">
-      <li><strong>The company approves first.</strong> A Microsoft 365 administrator grants Attend. access for their organisation; only then can its people use it.</li>
-      <li><strong>A database per company.</strong> Each company’s data lives in its own database with its own encryption key, and which company a request belongs to comes only from the person’s Microsoft sign-in.</li>
-      <li><strong>Read-only until Send.</strong> Attend. only reads calendars and rooms company-wide; it writes an invite only when an organiser presses Send.</li>
-      <li><strong>The algorithm sees less.</strong> Meeting agendas never leave the company database, and the algorithm container has no network access and no secrets.</li>
-      <li><strong>Nothing secret in code.</strong> Every key and certificate lives in Azure Key Vault, and audit records can’t be edited by the app.</li>
+      <li>A Microsoft 365 administrator grants Attend. access for their organization; only then can its people use it.</li>
+      <li>Each company’s data lives in its own database with its own encryption key, and which company a request belongs to comes only from the person’s Microsoft sign-in.</li>
+      <li>Attend. only reads calendars and rooms company-wide; it writes an invite only when an organizer presses Send.</li>
+      <li>Meeting agendas never leave the company database, and the algorithm container has no network access and no secrets.</li>
+      <li>All keys and certificates live in Azure Key Vault, and audit records can’t be edited by the app.</li>
     </ul>
   </section>
 
@@ -88,9 +88,9 @@
     <h2 class="ev-label">Working with Elizabeth</h2>
     <p>We split Attend. along its clearest seam: I built everything around the schedule, and Elizabeth built the scheduler itself. That let us work in parallel, in different languages, without waiting on each other.</p>
     <ul class="ev-bullets">
-      <li><strong>A written contract between the halves.</strong> I drafted a hand-off spec saying exactly what the algorithm receives (requests, durations, everyone’s availability, rooms, walk times, constraints from the request form) and what it returns. Both sides build to that shape.</li>
-      <li><strong>Shared decisions on hard questions.</strong> Together we settled what the algorithm should and shouldn’t see: it gets where each person’s neighbouring meetings are, so it can avoid long walks, but never meeting agendas.</li>
-      <li><strong>Her code, kept separate.</strong> Elizabeth’s Python runs in its own locked-down container, so it can change and improve without touching the platform.</li>
+      <li>I drafted a hand-off spec saying exactly what the algorithm receives (requests, durations, everyone’s availability, rooms, walk times, constraints from the request form) and what it returns. Both sides build to that shape.</li>
+      <li>Together we settled what the algorithm should and shouldn’t see: it gets where each person’s neighbouring meetings are, so it can avoid long walks, but never meeting agendas.</li>
+      <li>Elizabeth’s Python runs in its own locked-down container, so it can change and improve without touching the platform.</li>
     </ul>
   </section>
 
@@ -102,7 +102,7 @@
   <section class="ev-sec">
     <h2 class="ev-label">Gallery</h2>
     <div class="ev-gallery is-single">
-      <figure class="ev-fig"><img class="is-natural" loading="lazy" src="/images/attend-mobile-flow.jpg" alt="Three Attend mobile screens: tonight's scheduling run, a meeting's responses, and a confirmed meeting"><figcaption>Mobile flow: tonight's run, responses, and a confirmed meeting</figcaption></figure>
+      <figure class="ev-fig"><img class="is-natural" loading="lazy" src="/images/attend-mobile-flow.jpg" alt="Three Attend mobile screens: tonight's scheduling run, a meeting's responses, and a confirmed meeting"><figcaption>Sidebar flow: tonight's run, responses, and a confirmed meeting</figcaption></figure>
       <figure class="ev-fig"><img class="is-natural" loading="lazy" src="/images/attend-dashboard.png" alt="Attend My meetings dashboard grouping meetings by status with a detail panel for the Q1 roadmap review"><figcaption>My meetings dashboard, grouped by status</figcaption></figure>
       <figure class="ev-fig"><img class="is-natural" loading="lazy" src="/images/attend-admin-setup.jpg" alt="Attend admin setup screen listing the Microsoft 365 permissions an IT admin approves for a campus"><figcaption>Admin setup: the permissions an IT admin approves</figcaption></figure>
     </div>
