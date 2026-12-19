@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Attend. · Levi Rudolph</title>
-<meta name="description" content="Mass meeting scheduler on custom graph algorithms.">
+<meta name="description" content="A meeting scheduler that plans the whole day at once.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;1,400&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&amp;display=swap" rel="stylesheet">
@@ -13,66 +13,100 @@
 <body>
 <div class="ev-layout">
 
-
-
-
-
-
-
 <aside class="ev-side">
   <p class="ev-small"><a class="ev-link" href="/">Levi Rudolph</a> <span class="ev-muted">/ Projects</span></p>
   <div class="ev-stack">
     <p class="ev-label" style="margin:0">Project 02</p>
     <h1 class="ev-dtitle">Attend.</h1>
-    <p class="ev-headline">Mass meeting scheduler on custom graph algorithms.</p>
+    <p class="ev-headline">A meeting scheduler that plans the whole day at once.</p>
   </div>
-  
   <div>
     <h2 class="ev-label">Info</h2>
     <dl class="ev-info">
-      <dt>Role</dt><dd>Founder</dd>
+      <dt>Role</dt><dd>Founder · product and platform lead</dd>
+      <dt>Team</dt><dd>2, with Elizabeth</dd>
       <dt>Year</dt><dd>2026</dd>
-      <dt>Status</dt><dd>In pilot</dd>
-      <dt>Domain</dt><dd>Graph theory</dd>
-      
+      <dt>Status</dt><dd>In stealth · internal testing</dd>
     </dl>
   </div>
-  
-  
   <div>
     <h2 class="ev-label">Tools</h2>
-    <div class="ev-tags"><span class="ev-tag">Python</span><span class="ev-tag">Graph theory</span><span class="ev-tag">FastAPI</span><span class="ev-tag">PostgreSQL</span><span class="ev-tag">Azure</span><span class="ev-tag">Microsoft Graph API</span><span class="ev-tag">Microsoft Entra</span></div>
+    <div class="ev-tags"><span class="ev-tag">TypeScript</span><span class="ev-tag">React 19</span><span class="ev-tag">Fastify</span><span class="ev-tag">Azure SQL</span><span class="ev-tag">Microsoft Graph</span><span class="ev-tag">Microsoft Entra ID</span><span class="ev-tag">Azure Container Apps</span><span class="ev-tag">Python</span><span class="ev-tag">Vitest</span></div>
   </div>
-  
   <p class="ev-small">Next: <a class="ev-link" href="/projects/buckys-blast-off/">Bucky's Blast Off</a></p>
 </aside>
 
 <main class="ev-main ev-detail">
-  <img class="ev-cover is-contain" src="/images/attend-screenshot.png" alt="Attend. product screenshot">
+  <img class="ev-cover is-full" src="/images/attend-cover.jpg" alt="Attend. wordmark over a coastal impressionist painting">
 
   <section class="ev-prose">
-    <p>A B2B Outlook add-in that plugs into Microsoft 365 and schedules mass meetings automatically, on a graph-theory optimizer I designed.</p>
-<p>Attend is a startup I founded, funded, designed, and built myself. It came out of a year of professional engineering management work, where I watched a huge amount of time disappear into meetings: meetings that ran too long for what they accomplished, meetings too short to matter, meetings with the wrong people in the room, and, worst of all, the endless back-and-forth of just getting them scheduled. Coordinating a large meeting today means manually juggling everyone's availability, priority, and room constraints by hand, and no existing product actually solves that. They schedule what you tell them to. None of them find the optimal time and routing on their own.</p>
+    <p>Attend. is an Outlook add-in that schedules a company’s meetings together, once a day, instead of one at a time. People send meeting requests from inside Outlook during the day; each evening an optimisation algorithm places every request at the best time and room for everyone involved; the organiser reviews the result and presses Send.</p>
+    <p>I led the product and platform: the screens, the multi-company backend on Azure, and the security model. My teammate Elizabeth built the scheduling algorithm in Python. The project is in internal testing currently.</p>
   </section>
 
-  
+  <section class="ev-sec ev-prose">
+    <h2 class="ev-label">The problem</h2>
+    <p>Meetings are booked first-come, first-served. Each organiser grabs the next open slot they can see, so calendars fragment, rooms go to whoever asked first, and people walk across campus between back-to-back meetings in different buildings.</p>
+    <p>No single organiser can see enough to do better. Attend. collects a whole day’s requests and solves them at once, so it can trade one meeting’s slot against another’s, keep rooms close to where people already are, and discourage long walks between consecutive meetings. Because the result gets better the more people use it, it is priced per company, never per seat.</p>
+  </section>
+
   <section class="ev-sec ev-prose">
     <h2 class="ev-label">How it works</h2>
-    <p>So I built the thing that should exist. At its core is a graph-theory-based optimizer I designed: it first guarantees every required attendee can actually make it, then maximizes how many optional attendees can join, then optimizes room selection by capacity and travel distance. It pulls live availability through the Microsoft Graph API, intersects everyone's free time, and returns the genuinely best slot rather than the first one that technically works.</p>
+    <p>Requests queue in each company’s own database through the day. At the company’s chosen time, a run reads everyone’s free/busy from Outlook (read-only), the rooms, and walking times between buildings, and hands them to the algorithm. The organiser sees the proposed schedule and decides; Attend. writes to calendars only when they press Send.</p>
   </section>
-  
-  <section class="ev-sec ev-prose">
-    <h2 class="ev-label">Built solo</h2>
-    <p>The part I am most proud of is that I built all of it solo, and most of it was territory I had never touched. Going in, I knew basic Python and nothing else. To ship this I taught myself graph theory to build the optimizer, and the entire Azure hosting and backend world to run it: an async FastAPI backend, a multi-tenant PostgreSQL database with proper tenant isolation, secure Microsoft Entra authentication, and cloud hosting and storage. I funded the whole thing out of my own student accounts.</p>
-  </section>
-  
-  <section class="ev-sec ev-prose">
-    <h2 class="ev-label">Status</h2>
-    <p>Attend is in pilot use now. More than the product itself, it is the clearest evidence of how I work: I find a real problem, I decide it is worth solving, and I go learn whatever I have to in order to solve it well.</p>
-  </section>
-  
 
-  
+  <section class="ev-sec ev-prose">
+    <h2 class="ev-label">Tools and architecture</h2>
+    <p>The platform is TypeScript end to end, so the screens, the API and the shared rules use one set of types.</p>
+    <div class="ev-tablewrap"><table class="ev-table">
+      <thead><tr><th>Layer</th><th>Tools</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td>Screens</td><td>React 19, Vite, Office Add-ins</td><td>The Outlook task pane and the company admin setup, built from the approved designs, light and dark</td></tr>
+        <tr><td>API</td><td>Node, Fastify 5, Kysely</td><td>Sign-in, requests, buildings, rooms and admin settings</td></tr>
+        <tr><td>Data</td><td>Azure SQL, one database per company</td><td>Each company’s people, requests and audit records, kept apart</td></tr>
+        <tr><td>Microsoft 365</td><td>Microsoft Entra ID, Microsoft Graph</td><td>Company approval, sign-in inside Outlook, read-only calendars and rooms</td></tr>
+        <tr><td>Hosting</td><td>Azure Container Apps, Key Vault, Azure Maps, Communication Services</td><td>Runs the app, holds every secret and encryption key, places buildings, sends email</td></tr>
+        <tr><td>Algorithm</td><td>Python, in its own container</td><td>Elizabeth’s scheduler, run once a night per company</td></tr>
+        <tr><td>Quality</td><td>Vitest, Mock Service Worker, Docker SQL Server</td><td>339 automated tests across 40 files; a click-through mock mode for every screen</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="ev-sec ev-prose">
+    <h2 class="ev-label">Security and privacy by design</h2>
+    <p>Attend. reads people’s calendars, so security came first in every decision.</p>
+    <ul class="ev-bullets">
+      <li><strong>The company approves first.</strong> A Microsoft 365 administrator grants Attend. access for their organisation; only then can its people use it.</li>
+      <li><strong>A database per company.</strong> Each company’s data lives in its own database with its own encryption key, and which company a request belongs to comes only from the person’s Microsoft sign-in.</li>
+      <li><strong>Read-only until Send.</strong> Attend. only reads calendars and rooms company-wide; it writes an invite only when an organiser presses Send.</li>
+      <li><strong>The algorithm sees less.</strong> Meeting agendas never leave the company database, and the algorithm container has no network access and no secrets.</li>
+      <li><strong>Nothing secret in code.</strong> Every key and certificate lives in Azure Key Vault, and audit records can’t be edited by the app.</li>
+    </ul>
+  </section>
+
+  <section class="ev-sec ev-prose">
+    <h2 class="ev-label">Working with Elizabeth</h2>
+    <p>We split Attend. along its clearest seam: I built everything around the schedule, and Elizabeth built the scheduler itself. That let us work in parallel, in different languages, without waiting on each other.</p>
+    <ul class="ev-bullets">
+      <li><strong>A written contract between the halves.</strong> I drafted a hand-off spec saying exactly what the algorithm receives (requests, durations, everyone’s availability, rooms, walk times, constraints from the request form) and what it returns. Both sides build to that shape.</li>
+      <li><strong>Shared decisions on hard questions.</strong> Together we settled what the algorithm should and shouldn’t see: it gets where each person’s neighbouring meetings are, so it can avoid long walks, but never meeting agendas.</li>
+      <li><strong>Her code, kept separate.</strong> Elizabeth’s Python runs in its own locked-down container, so it can change and improve without touching the platform.</li>
+    </ul>
+  </section>
+
+  <section class="ev-sec ev-prose">
+    <h2 class="ev-label">Where it stands</h2>
+    <p>The foundation is built and tested: company approval, sign-in inside Outlook, the full admin setup, buildings and rooms synced from Microsoft 365, and every task-pane screen working against the real API. All 339 automated tests pass.</p>
+    <p>Next come deployment to Azure and testing in Outlook with a test company, then plugging in Elizabeth’s algorithm, then the nightly runs and the review-and-send screens. After internal testing, we plan to reach out to companies and list Attend. on Microsoft AppSource.</p>
+  </section>
+  <section class="ev-sec">
+    <h2 class="ev-label">Gallery</h2>
+    <div class="ev-gallery is-single">
+      <figure class="ev-fig"><img class="is-natural" loading="lazy" src="/images/attend-mobile-flow.jpg" alt="Three Attend mobile screens: tonight's scheduling run, a meeting's responses, and a confirmed meeting"><figcaption>Mobile flow: tonight's run, responses, and a confirmed meeting</figcaption></figure>
+      <figure class="ev-fig"><img class="is-natural" loading="lazy" src="/images/attend-dashboard.png" alt="Attend My meetings dashboard grouping meetings by status with a detail panel for the Q1 roadmap review"><figcaption>My meetings dashboard, grouped by status</figcaption></figure>
+      <figure class="ev-fig"><img class="is-natural" loading="lazy" src="/images/attend-admin-setup.jpg" alt="Attend admin setup screen listing the Microsoft 365 permissions an IT admin approves for a campus"><figcaption>Admin setup: the permissions an IT admin approves</figcaption></figure>
+    </div>
+  </section>
 </main>
 
 </div>
